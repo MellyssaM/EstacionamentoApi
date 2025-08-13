@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Automovel {
+  id        Int      @id @default(autoincrement())
+  placa     String   @unique
+  proprietario String
+  modelo    String
+  marca     String
+  cor       String?
+  ano       Int?
+  tipo      Tipo
+  estadias  Estadia[]
+}
+
+enum Tipo {
+  CARRO
+  MOTO
+  VAN
+  CAMINHAO
+  ONIBUS
+}
+
+model Estadia {
+  id        Int      @id @default(autoincrement())
+  placa     String
+  entrada   DateTime @default(now())
+  saida     DateTime?
+  valorHora Float?
+  valorTotal Float?
+  automovel Automovel @relation(fields: [placa], references: [placa])
+}

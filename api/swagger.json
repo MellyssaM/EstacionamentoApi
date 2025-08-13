@@ -1,0 +1,351 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API de Estacionamento",
+        "version": "1.0.0",
+        "description": "Documentação da API de Estacionamento<br>Criada para aulas de criação de api<br>Tecnologias: Node.js, Prisma, MySQL[MariaDB], Swagger",
+        "contact": {
+            "name": "Rebeca Lazarini",
+            "email": "rebecalazarini2007@gmail.com",
+            "url": "https://github.com/rebecalazarini"
+        }
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3001",
+            "description": "Servidor local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Teste",
+            "description": "Endpoint de teste da API"
+        },
+        {
+            "name": "CRUD de Automoveis",
+            "description": "Endpoints de automoveis"
+        },
+        {
+            "name": "CRUD de Estadias",
+            "description": "Endpoints de estadias"
+        }
+    ],
+    "paths": {
+        "/": {
+            "get": {
+                "tags": [
+                    "Teste"
+                ],
+                "summary": "Endpoint de teste geral da API",
+                "responses": {
+                    "200": {
+                        "description": "Retorna uma mensagem de teste"
+                    },
+                    "500": {
+                        "description": "Erro ao processar a requisição"
+                    }
+                }
+            }
+        },
+        "/api/automoveis": {
+            "get": {
+                "tags": [
+                    "CRUD de Automoveis"
+                ],
+                "summary": "Endpoint para obter todos os automóveis",
+                "responses": {
+                    "200": {
+                        "description": "Lista de automóveis cadastrados"
+                    },
+                     "500": {
+                        "description": "Erro ao processar a requisição"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "CRUD de Automoveis"
+                ],
+                "summary": "Endpoint para cadastrar novo automóvel",
+                "requestBody": {
+                    "description": "Dados de login",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "placa": {
+                                        "type": "string",
+                                        "default": "ABC1D23"
+                                    },
+                                    "proprietario": {
+                                        "type": "string",
+                                        "default": "Ana Silva"
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "default": "Fusca"
+                                    },
+                                    "marca": {
+                                        "type": "string",
+                                        "default": "Volkswagen"
+                                    },
+                                     "cor": {
+                                        "type": "string",
+                                        "default": "ana.silva@email.com"
+                                    },
+                                    "ano": {
+                                        "type": "integer",
+                                        "default": 1970
+                                    },
+                                    "tipo": {
+                                        "type": "string",
+                                        "default": "CARRO"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Novo automóvel cadastrado com sucesso"
+                    },
+                    "400": {
+                        "description": "Erro ao cadastrar automóvel, envie placa, proprietario, modelo, marca, ano e tipo [CARRO, MOTO]"
+                    }
+                }
+            }
+        },
+        "/api/automoveis/{id}": {
+            "patch": {
+                "tags": [
+                    "CRUD de Automoveis"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "ID do automóvel a ser atualizado",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "summary": "Endpoint para alterar dados do automóvel",
+                "requestBody": {
+                    "description": "Dados de exemplo",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "placa": {
+                                        "type": "string",
+                                        "default": "ABC1879"
+                                    },
+                                    "proprietario": {
+                                        "type": "string",
+                                        "default": "Ana Paulal Silva"
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "default": "Fusca"
+                                    },
+                                    "marca": {
+                                        "type": "string",
+                                        "default": "Volkswagen"
+                                    },
+                                     "cor": {
+                                        "type": "string",
+                                        "default": "anap.silva@email.com"
+                                    },
+                                    "ano": {
+                                        "type": "integer",
+                                        "default": 1970
+                                    },
+                                    "tipo": {
+                                        "type": "string",
+                                        "default": "CARRO"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "Automovel atualizado com sucesso"
+                    },
+                    "400": {
+                        "description": "Erro ao atualizar automóvel, envie placa, proprietario, modelo, marca, ano e tipo [CARRO, MOTO]"
+                    }
+                }
+            },
+             "delete": {
+                "tags": [
+                    "CRUD de Automoveis"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Id do automóvel a ser excluído",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "summary": "Endpoint para excluir um automóvel",
+                "responses": {
+                    "204": {
+                        "description": "Automóvel excluído com sucesso"
+                    },
+                    "500": {
+                        "description": "Não foi possível excluir automóvel"
+                    }
+                }
+            }
+        },
+          "/api/estadias": {
+            "get": {
+                "tags": [
+                    "CRUD de Estadias"
+                ],
+                "summary": "Endpoint para obter todos os estadias",
+                "responses": {
+                    "200": {
+                        "description": "Lista de estadias cadastrados"
+                    },
+                     "500": {
+                        "description": "Erro ao processar a requisição"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "CRUD de Estadias"
+                ],
+                "summary": "Endpoint para cadastrar nova estadia",
+                "requestBody": {
+                    "description": "Dados da estadia",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "placa": {
+                                        "type": "string",
+                                        "default": "ABC1D23"
+                                    },
+                                    "saida": {
+                                        "type": "string",
+                                        "default": "2023-01-01T10:00:00Z"
+                                    },
+                                    "valorHora": {
+                                        "type": "number",
+                                        "default": "10.00"
+                                    },
+                                    "valorTotal": {
+                                        "type": "number",
+                                        "default": 20.00
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Nova estadia cadastrada"
+                    },
+                    "400": {
+                        "description": "Erro ao cadastrar estadia"
+                    }
+                }
+            }
+        },
+        "/api/estadias/{id}": {
+            "patch": {
+                "tags": [
+                    "CRUD de Estadias"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "ID da estadia a ser atualizada",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "summary": "Endpoint para alterar dados da estadia",
+                "requestBody": {
+                    "description": "Dados de exemplo",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "placa": {
+                                        "type": "string",
+                                        "default": "ABC1D23"
+                                    },
+                                    "saida": {
+                                        "type": "string",
+                                        "default": "2023-01-01T10:00:00Z"
+                                    },
+                                    "valorHora": {
+                                        "type": "number",
+                                        "default": "10.00"
+                                    },
+                                    "valorTotal": {
+                                        "type": "number",
+                                        "default": "20.00"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "Nova estadia cadastrada"
+                    },
+                    "400": {
+                        "description": "Erro ao atualizar estadia"
+                    }
+                }
+            },
+             "delete": {
+                "tags": [
+                    "CRUD de Estadias"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Id da estadia a ser excluída",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "summary": "Endpoint para excluir uma estadia",
+                "responses": {
+                    "204": {
+                        "description": "Estadia excluída com sucesso"
+                    },
+                    "500": {
+                        "description": "Não foi possível excluir estadia"
+                    }
+                }
+            }
+        }
+    }
+}
